@@ -1,0 +1,6 @@
+{
+  "name": "Aureum Agency",
+  "description": "Premium luxury digital portal for Aureum, an exclusive advertising and design agency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

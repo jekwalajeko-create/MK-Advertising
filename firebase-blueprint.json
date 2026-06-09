@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global configuration settings managed by the Admin.",
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "description": "URL of the uploaded luxury agency logo icon."
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "description": "WhatsApp contact number used for dynamic dynamic redirection."
+        },
+        "telegramLink": {
+          "type": "string",
+          "description": "Telegram chat or channel link."
+        },
+        "supportEmail": {
+          "type": "string",
+          "description": "Official support email address for Aureum agency."
+        }
+      },
+      "required": ["logoUrl", "whatsappPhone", "telegramLink", "supportEmail"]
+    },
+    "PortfolioProject": {
+      "title": "Portfolio Project",
+      "description": "Exquisite past design works showcased in the gallery.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "authorId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["imageUrl", "title", "category", "description", "authorId", "createdAt"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "User account schema including authorization roles and push credentials.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "admin", "art-director", "employee"]
+        },
+        "fcmToken": {
+          "type": "string",
+          "description": "FCM Token for routing real-time web push notifications."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "DesignRequest": {
+      "title": "Design Request",
+      "description": "A comprehensive design questionnaire filled by clients.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "clientUid": {
+          "type": "string"
+        },
+        "clientName": {
+          "type": "string"
+        },
+        "contactPhone": {
+          "type": "string"
+        },
+        "contactEmail": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "designType": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "styleSelection": {
+          "type": "string"
+        },
+        "comments": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in-progress", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "clientUid", "clientName", "contactPhone", "companyName", "designType", "quantity", "styleSelection", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single communication bubble within a support thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "senderId": {
+          "type": "string"
+        },
+        "senderName": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "senderId", "senderName", "text", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "description": "An interactive message interaction grouping a Client and Aureum Admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "clientUid": {
+          "type": "string"
+        },
+        "clientName": {
+          "type": "string"
+        },
+        "lastMessage": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "clientUid", "clientName", "lastMessage", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/global": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Site-wide options controlled by the core administration."
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Showcase projects of Aureum."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles with specific capability roles."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DesignRequest" },
+      "description": "Briefing requests queue tracked by clients and employees."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Root chat sessions."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversations log containing user interactions in real time."
+    }
+  }
+}

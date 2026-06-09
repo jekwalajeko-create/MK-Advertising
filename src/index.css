@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-gold-light: #F3E5AB;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #A67C00;
+  --color-gold-matte: #795F16;
+  --color-dark-bg: #000000;
+  --color-dark-card: #0a0a0add;
+  --color-dark-surface: #121212;
+  --color-gold-muted: rgba(212, 175, 55, 0.4);
+  --color-gold-soft: rgba(212, 175, 55, 0.15);
+
+  --font-serif-gold: var(--font-custom-serif);
+  --font-sans: var(--font-custom-sans);
+  --font-serif: var(--font-custom-serif);
+  --font-mono: "Cairo", monospace;
+}
+
+:root:lang(en) {
+  --font-custom-serif: "Cairo", sans-serif;
+  --font-custom-sans: "Cairo", sans-serif;
+}
+
+.luxury-border {
+  border: 0.5px solid rgba(212, 175, 55, 0.2);
+}
+
+.glass-card, .morphing-glass {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover, .morphing-glass:hover {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+
+:root:lang(ar) {
+  --font-custom-serif: "Cairo", sans-serif;
+  --font-custom-sans: "Cairo", sans-serif;
+}
+
+/* Custom premium scrollbar details */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A67C00;
+}
+
+body {
+  background-color: #000000;
+  color: #dfdfdf;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Ultra-premium Morphing and Fluid effects inspired by Reference Images */
+
+@keyframes morph {
+  0% {
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  }
+  33% {
+    border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+  }
+  66% {
+    border-radius: 50% 50% 30% 70% / 50% 60% 30% 40%;
+  }
+  100% {
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.liquid-glass {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.liquid-glass:hover {
+  background: rgba(10, 10, 10, 0.75);
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Fluid Blob Backgrounds with dynamic radial gold/amber gradient */
+.morphing-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.18) 0%, rgba(245, 158, 11, 0.08) 40%, rgba(166, 124, 0, 0.02) 70%, transparent 100%);
+  filter: blur(60px);
+  animation: morph 12s infinite alternate ease-in-out, float 15s infinite ease-in-out;
+}
+
+.morphing-blob-2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle at 70% 70%, rgba(245, 158, 11, 0.15) 0%, rgba(212, 175, 55, 0.06) 40%, rgba(121, 95, 22, 0.02) 75%, transparent 100%);
+  filter: blur(70px);
+  animation: morph 18s infinite alternate-reverse ease-in-out, float 12s infinite ease-in-out;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #A67C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+}
+
+.gold-border-glow {
+  border-color: #D4AF37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+.heavy-fluid-transition {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-slide {
+  animation: fadeInSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.luxury-transition {
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.liquid-glass-btn {
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 9999px;
+  color: #D4AF37;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.liquid-glass-btn:hover {
+  border-radius: 9999px;
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  color: #F3E5AB;
+}
+
+.liquid-glass-btn:active {
+  border-color: #D4AF37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+}
+
+/* Global button override to ensure all buttons are rounded with glass style */
+button, .btn-premium {
+  border-radius: 9999px !important;
+}
+
+@keyframes luxuryPageLoad {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.luxury-page-load {
+  animation: luxuryPageLoad 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.dark-glass-input {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.dark-glass-input:focus {
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
